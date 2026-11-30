@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
-description = "Persistent Windows ConPTY sessions with the zmx contract used by Ghostex"
-repository = "https://github.com/maddada/wmx"
+description = "Persistent Windows ConPTY sessions with the zmx contract used by Captain"
+repository = "https://github.com/nvsinha/wmx"
 
 [dependencies]
 anyhow = "1"

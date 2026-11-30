@@ -62,7 +62,7 @@ fn owner(name: &str, terminate: bool) -> Result<Option<(Endpoint, Process)>> {
         .context("Missing process image")?
         .to_string_lossy()
         .to_lowercase();
-    if !matches!(filename.as_str(), "wmx.exe" | "ghostex-session-host.exe") {
+    if !matches!(filename.as_str(), "wmx.exe" | "captain-session-host.exe") {
         return Ok(None);
     }
     let mut created: FILETIME = unsafe { std::mem::zeroed() };

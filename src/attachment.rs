@@ -88,7 +88,7 @@ pub fn attach(name: &str, prompt_editor: Option<&str>) -> Result<()> {
                     last_stdin = Instant::now();
                     filter.feed(&bytes, detach_key)
                 }
-                // Only Ghostex controls are read from the pipe; nothing on it is typed.
+                // Only Captain controls are read from the pipe; nothing on it is typed.
                 Ok(Incoming::Control(bytes)) => control_filter
                     .feed(&bytes, false)
                     .into_iter()

@@ -1,9 +1,9 @@
-//! The attach control pipe: Ghostex's display claims for one attachment, around ConPTY.
+//! The attach control pipe: Captain's display claims for one attachment, around ConPTY.
 //!
 //! CDXC:Zmx 2026-10-08 WHY:
-//! Windows' ConPTY parses what a terminal writes into the attachment's console and drops every OSC it does not know, so the `ZMX_VISIBLE` / `ZMX_CHAT` / `ZMX_HIDDEN` claims and the `ZMX_DETACH` handshake a Ghostex terminal wrote never reached `wmx attach` (`wmx grid` read every desktop client as `visible`). A caller that sets `WMX_ATTACH_CONTROL` to a pipe name gets a named pipe it connects to and writes the same OSC bytes into; replies (`ZMX_DETACH_CAP`, `ZMX_DETACH_ACK`) come back on it. Only Ghostex control sequences are read from the pipe; other bytes are dropped, never typed.
+//! Windows' ConPTY parses what a terminal writes into the attachment's console and drops every OSC it does not know, so the `ZMX_VISIBLE` / `ZMX_CHAT` / `ZMX_HIDDEN` claims and the `ZMX_DETACH` handshake a Captain terminal wrote never reached `wmx attach` (`wmx grid` read every desktop client as `visible`). A caller that sets `WMX_ATTACH_CONTROL` to a pipe name gets a named pipe it connects to and writes the same OSC bytes into; replies (`ZMX_DETACH_CAP`, `ZMX_DETACH_ACK`) come back on it. Only Captain control sequences are read from the pipe; other bytes are dropped, never typed.
 //! One thread owns the pipe. A blocking read on a synchronous pipe handle holds every other I/O on that handle, so a reply written while a read waited never left: after each request the thread polls with `PeekNamedPipe` for a while, which is when the replies come, and otherwise waits in a blocking read.
-//! SEE-ALSO: src/attachment.rs, apps/desktop/src/terminal_model/zmx_control.rs in Ghostex.
+//! SEE-ALSO: src/attachment.rs, apps/desktop/src/terminal_model/zmx_control.rs in Captain.
 
 use anyhow::{bail, Result};
 use std::{

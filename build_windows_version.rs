@@ -3,11 +3,11 @@
 //! CDXC:HelperNames 2026-11-21 WHY: a Windows program without version information shows as its
 //! bare file name in Windows Defender Firewall's "Allow access" dialog, Defender alerts, Task
 //! Manager and the Apps list ("gxserver.exe", "wmx.exe"), and people could not tell it was part of
-//! Ghostex. A VERSIONINFO with FileDescription and ProductName makes them read "Ghostex Server",
-//! "Ghostex Sessions" or "Ghostex CLI". The `.res` goes straight to link.exe
+//! Captain. A VERSIONINFO with FileDescription and ProductName makes them read "Captain Server",
+//! "Captain Sessions" or "Captain CLI". The `.res` goes straight to link.exe
 //! (`cargo:rustc-link-arg-bin`, as apps/desktop/build.rs links its own), so neither the server nor
 //! wmx needs rc.exe or a new build dependency. The bytes match what llvm-rc writes for the same
-//! VERSIONINFO script (checked 2026-11-21 with Homebrew llvm-rc). Ghostex keeps the same file in
+//! VERSIONINFO script (checked 2026-11-21 with Homebrew llvm-rc). Captain keeps the same file in
 //! server/build_windows_version.rs; keep the two the same.
 
 /// The strings and version of one program.

@@ -64,7 +64,7 @@ pub(crate) fn list() -> Result<Vec<Endpoint>> {
 }
 
 /// CDXC:PlatformSupport 2026-09-28 WHY:
-/// The first session start after installing or updating Ghostex waits on the antivirus scan of the new host binary, which took longer than the five seconds a new host used to get and failed the start of a session that then came up anyway. A host that answers returns at once, so the longer wait only covers that slow first start. A registry record whose host is gone is skipped rather than pinged, as `list` does: its port may belong to another program by now and hold each ping for the full read timeout.
+/// The first session start after installing or updating Captain waits on the antivirus scan of the new host binary, which took longer than the five seconds a new host used to get and failed the start of a session that then came up anyway. A host that answers returns at once, so the longer wait only covers that slow first start. A registry record whose host is gone is skipped rather than pinged, as `list` does: its port may belong to another program by now and hold each ping for the full read timeout.
 /// SEE-ALSO: server/src/zmx/launch.rs `ZMX_START_COMMAND_TIMEOUT_MS` must stay longer than this wait.
 const START_READY_TIMEOUT: Duration = Duration::from_secs(20);
 
@@ -199,7 +199,7 @@ pub(crate) fn watch_title(name: &str) -> Result<()> {
 }
 
 /// CDXC:SessionStatus 2026-10-14 WHY:
-/// Streams `{"programStatus":{...}}` lines next to the titles, the same lines `zmx watch-title` prints. A daemon from before OSC 7501 support answers the unknown operation with an error, which becomes one `{"programStatusSupported":false}` line so gxserver keeps that session on Ghostex's own detection.
+/// Streams `{"programStatus":{...}}` lines next to the titles, the same lines `zmx watch-title` prints. A daemon from before OSC 7501 support answers the unknown operation with an error, which becomes one `{"programStatusSupported":false}` line so gxserver keeps that session on Captain's own detection.
 fn watch_program_status(endpoint: Endpoint) -> Result<()> {
     let mut stream = connect(&endpoint)?;
     stream.set_read_timeout(None)?;

@@ -14,7 +14,7 @@ impl TerminalCallbacks {
     }
 }
 
-/// Mirrors Ghostty's fixed ring (`KeyFlagStack`), the terminal Ghostex
+/// Mirrors Ghostty's fixed ring (`KeyFlagStack`), the terminal Captain
 /// attaches with, so both sides agree after any push/pop/set sequence.
 #[derive(Default)]
 struct KeyboardStack {

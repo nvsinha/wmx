@@ -1,8 +1,8 @@
 //! Gives wmx.exe Windows version information (FileDescription, ProductName, version), so Windows
 //! names it in Firewall and Defender dialogs and Task Manager instead of showing "wmx.exe".
 //!
-//! The names come from the build that ships wmx: Ghostex sets `WMX_FILE_DESCRIPTION=Ghostex
-//! Sessions`, `WMX_PRODUCT_NAME=Ghostex` and `WMX_PRODUCT_VERSION` (its own version) in
+//! The names come from the build that ships wmx: Captain sets `WMX_FILE_DESCRIPTION=Captain
+//! Sessions`, `WMX_PRODUCT_NAME=Captain` and `WMX_PRODUCT_VERSION` (its own version) in
 //! apps/desktop/scripts/build-windows-app.ps1 and build-windows-app-wsl.sh, so no app name is
 //! written here. Without them wmx describes itself.
 

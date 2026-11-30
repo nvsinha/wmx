@@ -37,7 +37,7 @@ struct Client {
     activity: u64,
     explicit_visibility: bool,
     prompt_editor: Option<String>,
-    /// A `chat-claim` connection: a chat shown without a terminal, held by Ghostex's server.
+    /// A `chat-claim` connection: a chat shown without a terminal, held by Captain's server.
     chat_claim: bool,
 }
 
@@ -65,7 +65,7 @@ impl DisplayPolicy {
     }
 
     /// CDXC:Zmx 2026-10-08 DECISION:
-    /// User: Chat View opens without a terminal ("Chat-only, no terminal"). Ghostex's server holds the chat claim for a chat shown on any device through one `chat-claim` connection, instead of an attached terminal typing `ZMX_CHAT`. The claim is a chat client without output and with the oldest activity, so an attached terminal's rows win and a visible terminal still owns the grid.
+    /// User: Chat View opens without a terminal ("Chat-only, no terminal"). Captain's server holds the chat claim for a chat shown on any device through one `chat-claim` connection, instead of an attached terminal typing `ZMX_CHAT`. The claim is a chat client without output and with the oldest activity, so an attached terminal's rows win and a visible terminal still owns the grid.
     /// SEE-ALSO: .dependencies/zmx/src/loop.zig handleChatClaim, server/src/session_chat_grid_claim.rs.
     pub fn claim_chat(&mut self, id: u64, rows: u16) {
         self.clients.insert(
@@ -131,7 +131,7 @@ impl DisplayPolicy {
     }
 
     /// CDXC:Zmx 2026-09-14 DECISION:
-    /// User: wmx must share the zmx behavior Ghostex uses, and future changes to that contract must cover both providers.
+    /// User: wmx must share the zmx behavior Captain uses, and future changes to that contract must cover both providers.
     /// Mirrors zmx's electLeader: visible terminals own the grid; chat may widen it to 200; unattended sessions retain their grid.
     pub fn grid(&self, current: (u16, u16)) -> (u16, u16) {
         if let Some((_, leader)) = self.leader() {

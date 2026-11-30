@@ -9,7 +9,7 @@ use std::{
 };
 
 /// Bump only for incompatible IPC changes; additive operations are capability-probed.
-/// The generation is independent of zmx's wire number. Ghostex records it per session.
+/// The generation is independent of zmx's wire number. Captain records it per session.
 pub(crate) const WIRE_GENERATION: u32 = 1;
 pub(crate) const MAX_FRAME: usize = 2 * 1024 * 1024;
 
